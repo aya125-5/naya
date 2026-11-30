@@ -6,9 +6,11 @@ from PIL import Image, UnidentifiedImageError
 from recommendation_engine import RecommendationEngine
 from inference import TruthLensPredictor
 
-ROOT=Path(__file__).resolve().parent
+ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data"
 MODEL=ROOT/"model"
+import sys
+sys.path.insert(0,str(ROOT))
 app=FastAPI(title="Naya API", version="0.1.0")
 origin=os.getenv("ALLOWED_ORIGIN","http://localhost:5173")
 app.add_middleware(CORSMiddleware, allow_origins=[origin], allow_methods=["GET","POST"], allow_headers=["Content-Type"])
