@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      ALLOWED_ORIGIN: http://localhost:8080
+    volumes:
+      - ./backend/data:/app/data:ro
+      - ./backend/model:/app/model:ro
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
