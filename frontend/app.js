@@ -1,0 +1,7 @@
+const API=location.hostname==='localhost'?'http://localhost:8000':'';
+const categories=['Cyber Blackmail & Sexual Extortion','Cyber Harassment & Online Threats','Deepfake & Image Manipulation','Account Hacking & Identity Theft','Privacy & Data Protection','Non-consensual Image Sharing','Digital Safety & Awareness'];
+const select=document.querySelector('#category');categories.forEach(c=>{let o=document.createElement('option');o.value=o.textContent=c;select.append(o)});
+document.querySelector('#load').onclick=async()=>{const r=await fetch(API+'/api/recommendations?category='+encodeURIComponent(select.value));const d=await r.json();document.querySelector('#resources').textContent=JSON.stringify(d,null,2)};
+document.querySelector('#analyze').onclick=async()=>{const f=document.querySelector('#image').files[0];if(!f)return alert('اختاري صورة أولًا');const fd=new FormData();fd.append('file',f);const r=await fetch(API+'/api/analyze',{method:'POST',body:fd});document.querySelector('#result').textContent=JSON.stringify(await r.json(),null,2)};
+document.querySelector('#exit').onclick=()=>{location.replace('https://www.google.com')};
+document.querySelector('#lang').onclick=()=>alert('English interface is planned; Arabic is the current default.');
