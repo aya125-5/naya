@@ -1,0 +1,1 @@
+fastapi>=0.110\nuvicorn[standard]>=0.27\npython-multipart>=0.0.9\npillow>=10\n
