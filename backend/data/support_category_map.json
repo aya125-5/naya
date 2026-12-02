@@ -1,0 +1,47 @@
+{
+    "R001": [
+        "Cyber Blackmail & Sexual Extortion",
+        "Cyber Harassment & Online Threats",
+        "Account Hacking & Identity Theft",
+        "Deepfake & Image Manipulation"
+    ],
+    "R002": [
+        "Cyber Blackmail & Sexual Extortion",
+        "Cyber Harassment & Online Threats"
+    ],
+    "R003": [
+        "Cyber Blackmail & Sexual Extortion",
+        "Cyber Harassment & Online Threats"
+    ],
+    "R004": [
+        "Cyber Harassment & Online Threats"
+    ],
+    "R005": [
+        "Cyber Blackmail & Sexual Extortion",
+        "Cyber Harassment & Online Threats",
+        "Non-consensual Image Sharing",
+        "Deepfake & Image Manipulation"
+    ],
+    "R006": [
+        "Cyber Blackmail & Sexual Extortion",
+        "Non-consensual Image Sharing",
+        "Privacy & Data Protection"
+    ],
+    "R007": [
+        "Cyber Harassment & Online Threats",
+        "Privacy & Data Protection"
+    ],
+    "R008": [
+        "Cyber Harassment & Online Threats",
+        "Privacy & Data Protection"
+    ],
+    "R009": [
+        "Account Hacking & Identity Theft",
+        "Privacy & Data Protection"
+    ],
+    "R010": [
+        "Account Hacking & Identity Theft",
+        "Privacy & Data Protection",
+        "Digital Safety & Awareness"
+    ]
+}

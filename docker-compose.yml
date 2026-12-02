@@ -1,16 +1,39 @@
 services:
   api:
-    build: ./backend
-    ports:
-      - "8000:8000"
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: naya-api:latest
+    container_name: naya-api
+    env_file:
+      - .env
     environment:
-      ALLOWED_ORIGIN: http://localhost:8080
-    volumes:
-      - ./backend/data:/app/data:ro
-      - ./backend/model:/app/model:ro
+      - TRUST_PROXY=1            # the only client of the API is our nginx, which sets X-Forwarded-For
+      - PYTHONUNBUFFERED=1
+    # The API is reachable only through nginx (web). Uncomment for local debugging:
+    # ports:
+    #   - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 3
+
   web:
-    build: ./frontend
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: naya-web:latest
+    container_name: naya-web
     ports:
       - "8080:80"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  default:
+    name: naya-network

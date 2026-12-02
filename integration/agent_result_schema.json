@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "required": [
+    "overall_verdict",
+    "faces_analyzed",
+    "faces",
+    "limitations"
+  ],
+  "properties": {
+    "analysis_id": {
+      "type": "string"
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "overall_verdict": {
+      "type": "string",
+      "enum": [
+        "likely_fake",
+        "likely_real",
+        "inconclusive",
+        "no_face_detected"
+      ]
+    },
+    "faces_analyzed": {
+      "type": "integer"
+    },
+    "max_fake_score": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "faces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "face_index": {
+            "type": "integer"
+          },
+          "bbox_xyxy": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "real_score": {
+            "type": "number"
+          },
+          "fake_score": {
+            "type": "number"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "likely_fake",
+              "likely_real",
+              "inconclusive"
+            ]
+          },
+          "gradcam_top_regions": {
+            "type": "array"
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "files": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

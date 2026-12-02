@@ -1,1 +1,11 @@
-fastapi>=0.110\nuvicorn[standard]>=0.27\npython-multipart>=0.0.9\npillow>=10\n
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.0
+pillow>=10.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+opencv-python-headless>=4.8.0
+mediapipe>=0.10.0
+pandas>=2.0.0
+httpx>=0.25.0

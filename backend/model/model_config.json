@@ -1,0 +1,24 @@
+{
+  "model_name": "EfficientNet-B0",
+  "train_mode": "quick",
+  "checkpoint": "truthlens_efficientnet_b0.pth",
+  "class_mapping": {
+    "0": "Real",
+    "1": "Fake"
+  },
+  "image_size": 224,
+  "margin": 0.15,
+  "temperature": 0.9285767078399658,
+  "bands": {
+    "fake_min": 0.8,
+    "real_max": 0.2
+  },
+  "preprocessing": "RGB(EXIF-corrected) -> face crop with 15% margin -> square black padding -> resize 224 -> ImageNet normalization",
+  "face_detector": "MediaPipe (fallback OpenCV Haar); up to 5 largest faces",
+  "gradcam_target_layer": "model.features[-1]",
+  "training_data": "OpenForensics (CC BY-NC-SA 4.0), face-level Real/Fake labels",
+  "notes": [
+    "Scores calibrated by temperature scaling on validation split.",
+    "Grad-CAM is attention only."
+  ]
+}

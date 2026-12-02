@@ -1,1 +1,414 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نايا | Naya</title><link rel="stylesheet" href="/style.css"></head><body><header><a class="brand" href="/">نايا <small>NAYA</small></a><button id="lang">English</button></header><main><section class="hero"><p class="eyebrow">إحنا سامعينك</p><h1>صوتك مسموع،<br>وإنتِ مش لوحدك.</h1><p>مساحة آمنة للمعلومات والدعم في مواجهة الابتزاز والعنف الرقمي.</p><a class="primary" href="#help">ابدئي من هنا</a></section><section id="help" class="cards"><article><h2>فحص صورة</h2><p>فحص استرشادي لاحتمال التلاعب بالصور. النتيجة ليست إثباتًا جنائيًا.</p><input id="image" type="file" accept="image/png,image/jpeg,image/webp"><button id="analyze">فحص الصورة</button><pre id="result"></pre></article><article><h2>الدعم والمعلومات</h2><p>اختاري موضوعًا لعرض موارد التوعية والحالات وجهات الدعم.</p><select id="category"></select><button id="load">عرض الموارد</button><div id="resources"></div></article></section></main><footer><button id="exit">خروج سريع</button><p>استخدمي جهازًا آمنًا إذا كنتِ قلقة من مراقبة نشاطك.</p></footer><script src="/app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="نايا — منصة دعم آمنة للنساء في مصر لمواجهة الابتزاز الإلكتروني والتحرش والديب فيك | Naya — Safe support platform for women in Egypt facing image-based abuse">
+<meta name="robots" content="noindex, nofollow">
+<title>نايا / Naya</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<noscript><p style="padding:2rem;text-align:center;font-size:1.2rem;">يرجى تفعيل JavaScript / Please enable JavaScript</p></noscript>
+</head>
+<body>
+
+<!-- Skip to main content -->
+<a class="skip-link" href="#main-content" id="skip-link">الانتقال للمحتوى / Skip to content</a>
+
+<div id="app">
+
+<!-- ======== NAVBAR ======== -->
+<nav id="navbar" role="navigation" aria-label="التنقل الرئيسي / Main navigation">
+  <a class="brand" href="#" data-action="navigate" data-arg="home" aria-label="نايا - الصفحة الرئيسية">
+    <span>نايا</span>
+    <span class="en-sub">NAYA</span>
+  </a>
+
+  <button class="hamburger" id="hamburger-btn" aria-label="قائمة التنقل" aria-expanded="false" aria-controls="nav-menu">
+    ☰
+  </button>
+
+  <ul class="nav-links" id="nav-menu" role="menubar">
+    <li role="none"><button class="active" data-page="home" role="menuitem" data-action="navigate" data-arg="home"><span class="nav-ar">الرئيسية</span><span class="nav-en" style="display:none">Home</span></button></li>
+    <li role="none"><button data-page="detector" role="menuitem" data-action="navigate" data-arg="detector"><span class="nav-ar">فحص الصور</span><span class="nav-en" style="display:none">Detector</span></button></li>
+    <li role="none"><button data-page="agent" role="menuitem" data-action="navigate" data-arg="agent"><span class="nav-ar">المساعد</span><span class="nav-en" style="display:none">Support Chat</span></button></li>
+    <li role="none"><button data-page="cases" role="menuitem" data-action="navigate" data-arg="cases"><span class="nav-ar">الحالات</span><span class="nav-en" style="display:none">Cases</span></button></li>
+    <li role="none"><button data-page="awareness" role="menuitem" data-action="navigate" data-arg="awareness"><span class="nav-ar">مكتبة الوعي</span><span class="nav-en" style="display:none">Awareness</span></button></li>
+    <li role="none"><button data-page="support" role="menuitem" data-action="navigate" data-arg="support"><span class="nav-ar">دليل الدعم</span><span class="nav-en" style="display:none">Support</span></button></li>
+    <li role="none"><button data-page="privacy" role="menuitem" data-action="navigate" data-arg="privacy"><span class="nav-ar">الخصوصية</span><span class="nav-en" style="display:none">Privacy</span></button></li>
+  </ul>
+
+  <div class="nav-controls">
+    <button class="lang-btn" id="lang-toggle" aria-label="تغيير اللغة / Switch language" data-action="toggleLang">EN</button>
+    <button id="quick-exit" data-action="quickExit" aria-label="خروج سريع من الموقع / Quick exit">
+      🚪 <span class="ar-text">خروج سريع</span><span class="en-text" style="display:none">Quick Exit</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ======== MAIN ======== -->
+<main id="main-content" tabindex="-1">
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <section class="page active" id="page-home" aria-labelledby="home-title">
+
+    <div class="hero">
+      <span class="eyebrow" id="home-eyebrow">منصة دعم آمنة للنساء في مصر</span>
+      <h1 id="home-title">صوتك مسموع، <br>وإنتِ مش لوحدك.</h1>
+      <p class="sub" id="home-sub">
+        نايا بتقدر تساعدك في الابتزاز الإلكتروني، التحرش الرقمي، الديب فيك، وغيرها —
+        بسرية تامة، من غير حكم، وبمعلومات قانونية موثوقة.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-action="navigate" data-arg="agent" id="hero-cta1">
+          💬 ابدئي المحادثة
+        </button>
+        <button class="btn btn-ghost" data-action="navigate" data-arg="detector" id="hero-cta2">
+          🔍 فحص صورة
+        </button>
+      </div>
+    </div>
+
+    <div class="alert info" id="privacy-banner" role="note">
+      <span class="alert-icon">🔒</span>
+      <span id="privacy-banner-text">
+        <strong>خصوصيتك أولويتنا:</strong> لا يتم حفظ أي صور أو محادثات على السيرفر. المحادثة تُحذف بمجرد إغلاق المتصفح.
+      </span>
+    </div>
+
+    <div class="feature-cards" role="list">
+      <div class="feature-card" role="listitem" data-action="navigate" data-arg="detector" tabindex="0" aria-label="فحص الصور">
+        <div class="fc-icon">🔍</div>
+        <h3 id="fc1-title">فحص الصور</h3>
+        <p id="fc1-desc">اكتشفي إذا كانت الصورة معدلة أو "ديب فيك" بتقنية الذكاء الاصطناعي</p>
+      </div>
+      <div class="feature-card" role="listitem" data-action="navigate" data-arg="agent" tabindex="0" aria-label="المساعد الذكي">
+        <div class="fc-icon">💬</div>
+        <h3 id="fc2-title">المساعد الذكي</h3>
+        <p id="fc2-desc">تحدثي مع مساعدنا الآمن — هيرد عليكِ بشكل سري وبخطوات عملية</p>
+      </div>
+      <div class="feature-card" role="listitem" data-action="navigate" data-arg="cases" tabindex="0" aria-label="الحالات الموثقة">
+        <div class="fc-icon">📋</div>
+        <h3 id="fc3-title">الحالات الموثقة</h3>
+        <p id="fc3-desc">حالات موثقة وحقيقية من مصر لتفهمي حقوقك القانونية</p>
+      </div>
+      <div class="feature-card" role="listitem" data-action="navigate" data-arg="awareness" tabindex="0" aria-label="مكتبة الوعي">
+        <div class="fc-icon">📚</div>
+        <h3 id="fc4-title">مكتبة الوعي</h3>
+        <p id="fc4-desc">موارد توعوية وخطوات حماية موثقة من مصادر موثوقة</p>
+      </div>
+      <div class="feature-card" role="listitem" data-action="navigate" data-arg="support" tabindex="0" aria-label="دليل الدعم">
+        <div class="fc-icon">📞</div>
+        <h3 id="fc5-title">دليل الدعم</h3>
+        <p id="fc5-desc">منظمات ودعم قانوني متخصص — مع بيانات الاتصال المتحقق منها</p>
+      </div>
+      <div class="feature-card" role="listitem" data-action="navigate" data-arg="privacy" tabindex="0" aria-label="سياسة الخصوصية">
+        <div class="fc-icon">🔐</div>
+        <h3 id="fc6-title">الخصوصية</h3>
+        <p id="fc6-desc">كيف نحمي بياناتك وما التزاماتنا تجاهك</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== DETECTOR PAGE ===================== -->
+  <section class="page" id="page-detector" aria-labelledby="detector-title">
+
+    <div class="section-header">
+      <span class="eyebrow" id="det-eyebrow">TruthLens</span>
+      <h2 id="detector-title">فحص الصور — كشف التلاعب</h2>
+      <p id="det-desc">ارفعي صورة لفحصها. لن يتم حفظها — تُحذف فوراً بعد التحليل. هذا الفحص استشاري وليس إثباتاً جنائياً.</p>
+    </div>
+
+    <div class="alert warn" role="note">
+      <span class="alert-icon">⚠️</span>
+      <span id="det-disclaimer">
+        <strong>تنبيه:</strong> لا ترفعي صورة شخص آخر بدون موافقته. النموذج مخصص لفحص وجوه البشر فقط. النتيجة استرشادية وليست دليلاً قانونياً.
+      </span>
+    </div>
+
+    <div class="detector-layout">
+      <!-- Upload Column -->
+      <div>
+        <div class="upload-zone" id="drop-zone" role="button" aria-label="منطقة رفع الصورة" tabindex="0">
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" aria-label="اختاري صورة">
+          <div class="upload-icon">📁</div>
+          <p id="upload-prompt">اسحبي الصورة هنا أو اضغطي للاختيار</p>
+          <small id="upload-hint">JPEG, PNG, WebP — الحد الأقصى 10 MB</small>
+        </div>
+
+        <div id="preview-section" style="display:none; margin-top:1rem;">
+          <div class="preview-wrap">
+            <img id="preview-img" src="" alt="معاينة الصورة المرفوعة" style="max-width:100%; border-radius:12px;">
+            <img id="gradcam-img" class="gradcam-overlay" src="" alt="خريطة حرارية Grad-CAM" style="display:none;">
+          </div>
+          <button class="btn btn-ghost btn-sm" style="margin-top:.5rem;" data-action="clearUpload" id="clear-btn">🗑️ إزالة الصورة</button>
+        </div>
+
+        <div class="consent-block" id="consent-block">
+          <label>
+            <input type="checkbox" id="consent-check">
+            <span id="consent-text">
+              أؤكد أن هذه الصورة ملكي أو لدي إذن برفعها، وأفهم أن النتيجة استرشادية وليست إثباتاً قانونياً. أوافق على الحذف الفوري للصورة بعد التحليل.
+            </span>
+          </label>
+        </div>
+
+        <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:.75rem;">
+          <button class="btn btn-primary" id="analyze-btn" disabled data-action="analyzeImage">
+            🔍 <span id="analyze-btn-text">فحص الصورة</span>
+          </button>
+          <button class="btn btn-ghost" id="help-with-result-btn" style="display:none;" data-action="openAgentWithResult">
+            💬 <span id="help-btn-text">اطلبي المساعدة بشأن هذه النتيجة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Column -->
+      <div id="result-column">
+        <div id="result-placeholder" class="card" style="text-align:center; padding:3rem 1rem; color:var(--text-dim);">
+          <div style="font-size:2rem; margin-bottom:.75rem;">🔎</div>
+          <p id="result-placeholder-text">ارفعي صورة لرؤية نتيجة التحليل هنا</p>
+        </div>
+
+        <div id="verdict-section" style="display:none;">
+          <div class="verdict-card" id="verdict-card">
+            <div id="verdict-title" style="font-size:1.15rem; font-weight:800; margin-bottom:.5rem;"></div>
+            <div id="verdict-description" style="font-size:.92rem; margin-bottom:.75rem; color:var(--text-muted);"></div>
+
+            <div class="confidence-bar-wrap" id="conf-wrap">
+              <div style="display:flex; justify-content:space-between; font-size:.85rem;">
+                <span id="conf-label">مستوى الثقة</span>
+                <span id="conf-value" style="font-weight:700; color:var(--pink);"></span>
+              </div>
+              <div class="confidence-bar-track">
+                <div class="confidence-bar-fill" id="conf-bar"></div>
+              </div>
+            </div>
+
+            <div id="faces-info" style="margin-top:.75rem; font-size:.88rem; color:var(--text-dim);"></div>
+            <div id="faces-results" class="faces-results"></div>
+            <div id="gradcam-info" style="margin-top:.5rem; font-size:.85rem; color:var(--lav);"></div>
+          </div>
+
+          <div class="alert info" style="margin-top:1rem;" id="detector-legal-note">
+            <span class="alert-icon">ℹ️</span>
+            <span id="det-legal-text">هذا الفحص لا يُعد إثباتاً جنائياً. الابتزاز جريمة بغض النظر عن أصل الصورة.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AGENT PAGE ===================== -->
+  <section class="page" id="page-agent" aria-labelledby="agent-title">
+
+    <div class="section-header">
+      <span class="eyebrow" id="agent-eyebrow">المساعد الذكي</span>
+      <h2 id="agent-title">تحدثي معنا — سري وآمن</h2>
+      <p id="agent-desc">المساعد هنا لمساعدتك بخطوات عملية وموارد موثوقة. لا حكم، لا تخزين للمحادثة.</p>
+    </div>
+
+    <div class="chat-layout">
+      <div class="chat-box" role="main" aria-label="نافذة المحادثة">
+        <div class="quick-phrases" role="group" aria-label="رسائل سريعة">
+          <button class="quick-phrase-btn" data-action="quickPhrase" data-arg="أنا بتعرضلي ابتزاز إلكتروني">ابتزاز إلكتروني</button>
+          <button class="quick-phrase-btn" data-action="quickPhrase" data-arg="صورتي اتسرقت أو اتنشرت">صور منتشرة</button>
+          <button class="quick-phrase-btn" data-action="quickPhrase" data-arg="حسابي اتاخد">حساب مخترق</button>
+          <button class="quick-phrase-btn" data-action="quickPhrase" data-arg="عاوزة أعرف حقوقي القانونية">حقوقي القانونية</button>
+          <button class="quick-phrase-btn" data-action="quickPhrase" data-arg="I need help urgently">Urgent Help</button>
+        </div>
+
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="المحادثة">
+          <!-- Messages will be injected here -->
+        </div>
+
+        <div class="chat-input-row">
+          <textarea
+            class="chat-input"
+            id="chat-input"
+            rows="1"
+            placeholder="اكتبي رسالتك هنا..."
+            aria-label="حقل إدخال الرسالة"
+          ></textarea>
+          <button class="btn btn-primary btn-sm" id="send-btn" data-action="sendMessage" aria-label="إرسال الرسالة">
+            ➤
+          </button>
+        </div>
+      </div>
+
+      <aside class="chat-sidebar" aria-label="معلومات مساعدة">
+        <div class="card">
+          <h3 id="sidebar-safety-title">🆘 في حالة الخطر الفوري</h3>
+          <p id="sidebar-safety-text" style="font-size:.88rem;">إذا كنتِ في خطر فوري، اطلبي مساعدة الطوارئ المحلية فورًا، واطّلعي على «دليل الدعم» للجهات الموثقة.</p>
+          <button class="btn btn-danger btn-sm" style="margin-top:.5rem; display:inline-flex;" data-action="navigate" data-arg="support">📞 دليل الدعم</button>
+        </div>
+        <div class="card">
+          <h3 id="sidebar-privacy-title">🔒 خصوصيتك</h3>
+          <ul style="font-size:.86rem; color:var(--text-muted); padding-right:1.2rem; list-style:disc;" id="sidebar-privacy-list">
+            <li>المحادثة لا تُحفظ على السيرفر</li>
+            <li>تُحذف عند إغلاق المتصفح</li>
+            <li>لا تتشاركي تفاصيل شخصية حساسة</li>
+            <li>المساعد لا يطلب صور أو ملفات</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+  </section>
+
+  <!-- ===================== CASES PAGE ===================== -->
+  <section class="page" id="page-cases" aria-labelledby="cases-title">
+
+    <div class="section-header">
+      <span class="eyebrow" id="cases-eyebrow">حالات موثقة</span>
+      <h2 id="cases-title">الحالات الموثقة</h2>
+      <p id="cases-desc">حالات حقيقية من مصر، موثقة من مصادر موثوقة. الأسماء الشخصية محجوبة حماية للخصوصية.</p>
+    </div>
+
+    <div class="trigger-warning" id="trigger-warning" role="note">
+      <label style="display:flex; align-items:flex-start; gap:.6rem; cursor:pointer; flex:1;">
+        <input type="checkbox" id="trigger-check" aria-label="قبول تحذير المحتوى">
+        <span id="trigger-text">
+          ⚠️ <strong>تحذير:</strong> هذه الحالات قد تحتوي على محتوى مؤلم. ضعي علامة هنا للمتابعة وتأكيدي أنك في حالة نفسية جيدة.
+        </span>
+      </label>
+    </div>
+
+    <div class="case-content" id="case-content">
+      <div class="filter-bar">
+        <select id="case-category-filter" aria-label="فلترة حسب النوع">
+          <option value="" id="case-filter-all">كل الفئات</option>
+        </select>
+      </div>
+      <div id="cases-list" aria-live="polite" role="list">
+        <div class="empty-state">
+          <div class="empty-icon">⏳</div>
+          <p id="cases-loading">جاري التحميل...</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== AWARENESS PAGE ===================== -->
+  <section class="page" id="page-awareness" aria-labelledby="awareness-title">
+
+    <div class="section-header">
+      <span class="eyebrow" id="awareness-eyebrow">مكتبة الوعي</span>
+      <h2 id="awareness-title">موارد التوعية والحماية</h2>
+      <p id="awareness-desc">موارد موثقة من مصادر موثوقة لمساعدتك في فهم حقوقك وحماية نفسك.</p>
+    </div>
+
+    <div class="filter-bar">
+      <select id="awareness-filter" aria-label="فلترة حسب الفئة">
+        <option value="" id="awareness-filter-all">كل الفئات</option>
+      </select>
+    </div>
+
+    <div id="awareness-list" aria-live="polite" role="list">
+      <div class="empty-state">
+        <div class="empty-icon">⏳</div>
+        <p id="awareness-loading">جاري التحميل...</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== SUPPORT PAGE ===================== -->
+  <section class="page" id="page-support" aria-labelledby="support-title">
+
+    <div class="section-header">
+      <span class="eyebrow" id="support-eyebrow">دليل الدعم</span>
+      <h2 id="support-title">منظمات الدعم والمساعدة</h2>
+      <p id="support-desc">منظمات ومراكز دعم متخصصة. بيانات الاتصال متحقق منها. تواصلي مع من تثقين فيه.</p>
+    </div>
+
+    <div class="alert success" role="note">
+      <span class="alert-icon">✅</span>
+      <span id="support-verified-note">جميع بيانات الاتصال متحقق منها بتاريخ نوفمبر 2026. إذا واجهت مشكلة في التواصل، أبلغينا.</span>
+    </div>
+
+    <div id="support-list" aria-live="polite" role="list">
+      <div class="empty-state">
+        <div class="empty-icon">⏳</div>
+        <p id="support-loading">جاري التحميل...</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===================== PRIVACY PAGE ===================== -->
+  <section class="page" id="page-privacy" aria-labelledby="privacy-title">
+
+    <div class="privacy-section">
+      <div class="section-header">
+        <span class="eyebrow" id="privacy-eyebrow">الخصوصية والأمان</span>
+        <h2 id="privacy-title">سياسة الخصوصية والتزاماتنا</h2>
+        <p id="privacy-intro">نايا مبنية على مبدأ "الخصوصية أولاً". إليك ما نفعله وما لا نفعله بوضوح تام.</p>
+      </div>
+
+      <h3 id="p-commit-title">التزاماتنا تجاهك</h3>
+      <ul class="commitment-list" id="commitment-list">
+        <li><span class="commitment-icon">🗑️</span><span id="c1">الصور المرفوعة تُحذف فوراً من السيرفر بعد التحليل — لا تخزين نهائياً.</span></li>
+        <li><span class="commitment-icon">💬</span><span id="c2">المحادثات تُخزن في المتصفح فقط (جلسة مؤقتة) — لا يُرسل تاريخ المحادثة للسيرفر إلا عند الإرسال.</span></li>
+        <li><span class="commitment-icon">📵</span><span id="c3">لا توجد متتبعات خارجية، ولا Google Analytics، ولا Facebook Pixel.</span></li>
+        <li><span class="commitment-icon">🔑</span><span id="c4">مفاتيح API تظل في السيرفر فقط — لا يتم كشفها في الكود الأمامي.</span></li>
+        <li><span class="commitment-icon">📋</span><span id="c5">لا نسجّل أسماء الملفات، ولا بيانات EXIF، ولا بيانات شخصية من الصور المرفوعة.</span></li>
+        <li><span class="commitment-icon">🛡️</span><span id="c6">النموذج لا يُعيد تدريب نفسه من صورك — صورتك تُحلل وتُحذف فقط.</span></li>
+        <li><span class="commitment-icon">⚖️</span><span id="c7">لا نشارك أي بيانات مع أطراف ثالثة بدون أمر قضائي.</span></li>
+        <li><span class="commitment-icon">🔒</span><span id="c8">الموقع يستخدم HTTPS فقط في الإنتاج. CORS مُقيد على النطاقات المسموح بها فقط.</span></li>
+      </ul>
+
+      <hr class="divider">
+
+      <h3 id="p-what-title">ما الذي يُحلَّل؟</h3>
+      <div class="alert info" id="what-analyzed">
+        <span class="alert-icon">ℹ️</span>
+        <p style="margin:0;">
+          عند رفع صورة: يتم تحليلها محلياً على السيرفر، واستخراج نتيجة واحدة (محتملة حقيقية / محتملة مزيفة)، ثم حذف الصورة فوراً. لا تُرسل الصورة لأي خدمة خارجية.
+          <br><br>
+          عند استخدام المساعد: تُرسل الرسائل النصية فقط لمعالجة الطلب وإنتاج رد. لا يتم تخزينها بعد انتهاء الجلسة.
+        </p>
+      </div>
+
+      <hr class="divider">
+
+      <h3 id="p-redaction-title">سياسة حجب الأسماء</h3>
+      <div id="p-redaction-text" style="font-size:.93rem; color:var(--text-muted);">
+        <p>في الحالات الموثقة، نحجب أسماء الضحايا حفاظاً على خصوصيتهن، وبشكل خاص في حالة القاصرات. كل حجب موثق في الكود المصدري.</p>
+        <p><strong>مثال:</strong> الحالة C001 — تم حجب اسم الضحية (قاصر) باستبداله بإشعار حجب موثق.</p>
+        <p>الصياغة القانونية الدقيقة محفوظة كما وردت في المصادر الأصلية — لا تعديل ولا تفسير.</p>
+      </div>
+
+      <hr class="divider">
+
+      <h3 id="p-contact-title">التواصل معنا</h3>
+      <p id="p-contact-text" style="font-size:.93rem;">إذا كان لديكِ سؤال عن الخصوصية أو وجدتِ خطأ في البيانات، تواصلي معنا عبر صفحة <button class="btn btn-ghost btn-sm" data-action="navigate" data-arg="support">دليل الدعم</button>.</p>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- ======== FOOTER ======== -->
+<footer role="contentinfo">
+  <div>
+    <strong style="color:var(--pink);">نايا / Naya</strong>
+    <span style="margin: 0 .5rem;">•</span>
+    <span id="footer-desc">منصة دعم للنساء في مصر</span>
+    <br>
+    <small id="footer-legal">المعلومات هنا لأغراض توعوية فقط. في الطوارئ اطلبي مساعدة الطوارئ المحلية.</small>
+  </div>
+  <div class="footer-exit">
+    <button id="quick-exit-footer" data-action="quickExit" class="btn btn-ghost btn-sm">
+      🚪 <span class="ar-text">خروج سريع</span><span class="en-text" style="display:none">Quick Exit</span>
+    </button>
+  </div>
+</footer>
+
+</div><!-- /#app -->
+
+<script src="app.js"></script>
+</body>
+</html>
